@@ -1,0 +1,15 @@
+services:
+  supplyflow-kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: supplyflow-kafka-ui
+    ports:
+      - "8081:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: supplyflow-local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+    networks:
+      - hybridcloudproject_default
+
+networks:
+  hybridcloudproject_default:
+    external: true
